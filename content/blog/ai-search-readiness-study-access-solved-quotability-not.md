@@ -4,7 +4,7 @@ slug: "ai-search-readiness-study-access-solved-quotability-not"
 excerpt: "Byline audited 148 homepages, 102 agencies that sell AI search optimisation and 46 software companies. Crawlers were let in almost everywhere. None of the 136 scored sites earned full marks for being easy to quote, and the best came within two points."
 seoTitle: "AI Search Readiness Study: 148 Homepages Audited, Results"
 seoDescription: "Byline's AI search readiness study of 148 homepages: AI crawler access was nearly solved, but none of 136 scored sites reached full marks for chunkability. Limits and method included."
-publishedAt: "2026-11-26T09:00:00.000Z"
+publishedAt: "2026-11-30T09:00:00.000Z"
 author: michael-osborne
 categories: []
 ---
@@ -53,14 +53,21 @@ The specific limits:
 - **Neither population is random.** Both are described below.
 - **A mixed engine version.** The harness ran on engine 2026.15. After a defect
   was found and fixed, 140 of the 148 rows were re-scored on 2026.16 and 8 rows
-  were not, so 8 rows still carry 2026.15 scores. The pack is mixed and says so
-  on every row. Among the 140 re-scored rows, no Citable band changed, and one
-  agency's Retrievable score moved from 67 to 70.
+  were not, so 8 rows still carry 2026.15 scores. The data is mixed, and the data
+  pack gives the counts; it does not mark individual rows, because that would
+  narrow which sites they could be. Among the 140 re-scored rows, no Citable band
+  changed, and one agency's Retrievable score moved from 67 to 70. The defect is
+  written up in [We Audited 148 Sites, Then Found Our Own Scoring Engine Was Wrong](/blog/we-found-our-own-ai-search-scoring-engine-was-wrong).
 
 ## Who was audited?
 
-The method was fixed on 8 November 2026, before any site was audited, and the
-selection rule and both method records are released with this article.
+The method was fixed on 8 November 2026, before any site was audited. The
+selection rule and both method records are public, with no email, on
+[the study data page](/study/ai-search-readiness-2026): the selection rule exactly
+as it was saved, and the method records with the names of sites removed. That page
+also says what changed between the records and the final data. How the sites were
+chosen is written up in
+[the pre-registration article](/blog/how-we-chose-the-sites-in-our-ai-search-readiness-study).
 
 **Population A** is 104 marketing agencies that publicly sell generative engine
 optimisation (GEO), answer engine optimisation (AEO) or AI search optimisation,
@@ -165,8 +172,9 @@ Of the 148 audited sites, 27 landed in the strong band, 80 adequate, 29 weak and
 3 absent, with 9 that could not be verified. Two of the signals stood out:
 
 - **Original evidence** (data, studies or first-hand results the site itself
-  produced) was absent from 73 of 100 verified agencies and 31 of 39 verified
-  software companies. No site, in either population, rated strong.
+  produced) was absent from 73 of the 102 audited agencies and 31 of the 46 audited
+  software companies (100 and 39 of them could be verified, so the shares among
+  verified sites are 73% and 79%). No site, in either population, rated strong.
 - **Named authorship** was absent from 23 of 100 verified agencies and 20 of 39
   verified software companies.
 
@@ -279,16 +287,20 @@ Not necessarily. The probe sent each vendor's claimed user-agent string from a s
 ### Why are two agencies not audited?
 One serves a JavaScript bot challenge that returns HTTP 307 with no redirect target. The other responds from outside the United States and hangs up on every attempt from the Virginia server. Neither fits a reason for dropping a site in the pre-registered rule, so both are published as unresolved.
 
+### Where can the method and the data be checked?
+On the study data page, app.bylineseo.com/study/ai-search-readiness-2026. The selection rule and both method records are public with no email, and the rule is published exactly as saved, with the hash published before the findings. The method records have site names removed, so their hashes differ from the published ones, and the page shows both. The anonymised data pack is free behind an email.
+
 ### Which engine version scored the sites?
 Mixed. 140 rows were scored on 2026.16 and 8 on 2026.15. No Citable band moved when the 140 were re-scored, and one agency's Retrievable score moved from 67 to 70.
 :::
 
 ## Sources
 
-- Byline, AI search readiness study: selection rule, written 8 November 2026, before any site was audited (Byline's own working file, released with this article).
-- Byline, Population A method record: 13 queries, verification procedure, counts, exclusion log and known biases, searched and verified 8 November 2026.
-- Byline, Population B method record: source list, capture date 9 November 2026, counts, exclusions and known biases.
-- Byline, study analysis pack, 148 audited rows, engine 2026.16 (140 rows) and 2026.15 (8 rows), crawler probe run from a United States server on 12 November 2026.
-- Byline, per-check score data from the stored study reports, 136 scored rows.
+- Byline, [AI search readiness study: the selection rule, the method records and the data](/study/ai-search-readiness-2026), the permanent study page with all four items below.
+- Byline, [selection rule](/study/ai-search-readiness-2026/selection-rule), written 8 November 2026, before any site was audited, published exactly as saved.
+- Byline, [Population A method record](/study/ai-search-readiness-2026/population-a-method): 13 queries, verification procedure, counts, exclusion log and known biases, searched and verified 8 November 2026. Site names removed.
+- Byline, [Population B method record](/study/ai-search-readiness-2026/population-b-method): source list, capture date 9 November 2026, counts, exclusions and known biases. Company names removed.
+- Byline, study data pack, anonymised (free behind an email on the study page): aggregate tables for every figure in this article, the per-check results read from the stored per-site reports, the exclusion log, and a three-field row file. 148 audited rows, engine 2026.16 (140 rows) and 2026.15 (8 rows), crawler probe run from a United States server on 12 November 2026.
+- Byline, [How We Chose Every Site in Our AI Search Readiness Study, Before Showing a Single Result](/blog/how-we-chose-the-sites-in-our-ai-search-readiness-study), the pre-registration article, with the hashes of the original files.
 - G2, Best Global Software Companies, top companies list: [https://www.g2.com/best-software-companies/top-companies](https://www.g2.com/best-software-companies/top-companies)
 - Related Byline reading: [which AI crawlers your site actually serves](/blog/which-ai-crawlers-your-site-actually-serves) and [the Retrievable and Citable teardown of Google's AI features guide](/blog/google-ai-features-guide-retrievable-citable-teardown).
