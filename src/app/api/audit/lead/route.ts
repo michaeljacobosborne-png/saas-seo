@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/server'
 import { sendMetaCapiEvent } from '@/lib/meta-capi'
 import { sendRedditCapiEvent } from '@/lib/reddit-capi'
 import { promotedColumns } from '@/lib/geo-audit/promoted-columns'
+import { STUDY_SOURCE, handleStudyLead } from '@/lib/study-lead'
 
 function extractDomain(rawUrl: string): string {
   const raw = (rawUrl ?? '').trim()
@@ -178,6 +179,9 @@ export async function POST(request: Request) {
 
   const domain = extractDomain(body.url ?? '')
   const source = body.source ?? 'geo_analyzer'
+
+  // The study's data pack uses this same capture but has its own outcome (download links, no audit email).
+  if (source === STUDY_SOURCE) return handleStudyLead(request, email, body)
 
   console.log(`[audit-lead] email=${email} url=${(body.url ?? '').trim()} gaps=${body.gapCount ?? 0}`)
 
