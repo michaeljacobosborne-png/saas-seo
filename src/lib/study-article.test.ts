@@ -49,8 +49,8 @@ describe('the article and the data pack say the same thing', () => {
 
   it('names no site and does not claim the pack marks the engine version per row', () => {
     expect(article).not.toMatch(/says so on every row/)
-    // The only domain the article may carry is the public ranking the population came from.
-    const domains = (article.match(/\b[a-z0-9-]+\.(?:com|io|ai|agency|co\.uk)\b/gi) ?? []).filter((d) => d.toLowerCase() !== 'g2.com')
+    // The only domains the article may carry are the public ranking the population came from and our own site.
+    const domains = (article.match(/\b[a-z0-9-]+\.(?:com|io|ai|agency|co\.uk)\b/gi) ?? []).filter((d) => !['g2.com', 'bylineseo.com'].includes(d.toLowerCase()))
     expect(domains).toEqual([])
   })
 })
