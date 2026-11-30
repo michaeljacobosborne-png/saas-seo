@@ -110,6 +110,22 @@ describe('arrangeColumns', () => {
     expect(l.social.empty).toBe('Everything queued here is waiting on something, below.')
   })
 
+  it('says in the column when posts sit stale, so the column never reads as finished (30 Nov: four posts idle 18 days, column said "You have done 1 post today")', () => {
+    const old = '2026-10-18T08:00:00Z'
+    const done = row({ id: 'F-L19', platform: 'LinkedIn', status: 'done', completed_at: '2026-11-05T08:00:00Z' })
+    const l = layout([done, row({ id: 'B-X14', account: 'Brand, Byline', created_at: old }), row({ id: 'F-X18', created_at: old })])
+    expect(l.social.due).toEqual([])
+    expect(l.social.stale).toBe('2 posts untouched for 18 days. They are under Stale below: tap Keep to bring them back.')
+    expect(l.social.empty).toBe(`You have done 1 post today. ${l.social.stale}`)
+    // Nothing queued and nothing stale: unchanged.
+    expect(layout([]).social.stale).toBeNull()
+    expect(layout([]).social.empty).toBe('No posts queued.')
+    // Only stale items: the note is the stale line, not "No posts queued".
+    expect(layout([row({ id: 'B-F9', created_at: old })]).social.empty).toBe('1 post untouched for 18 days. It is under Stale below: tap Keep to bring it back.')
+    // Another column's stale item is not counted here.
+    expect(layout([row({ id: 'CM-1', type: 'comment', created_at: old })]).social.stale).toBeNull()
+  })
+
   it('passes stale items through to be shown apart', () => {
     const l = layout([row({ id: 'OB-19', type: 'outbound message', created_at: '2026-10-20T08:00:00Z' })])
     expect(l.stale.map((s) => s.row.id)).toEqual(['OB-19'])

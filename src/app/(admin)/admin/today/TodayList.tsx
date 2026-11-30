@@ -42,6 +42,8 @@ export interface ColumnView<I> {
   held: string[]
   waiting: string[]
   empty: string | null
+  /** Items in this column idle for over a week, kept out of it. Said in the column so it never reads as finished. */
+  stale: string | null
 }
 
 export interface TodayView {
@@ -382,8 +384,8 @@ interface Actions {
 }
 
 /** Held and waiting lines, then the empty state: always visible, no tap. */
-function ColumnFoot({ held, waiting }: { held: string[]; waiting: string[] }) {
-  if (!held.length && !waiting.length) return null
+function ColumnFoot({ held, waiting, stale }: { held: string[]; waiting: string[]; stale?: string | null }) {
+  if (!held.length && !waiting.length && !stale) return null
   return (
     <div className="space-y-1 pt-2 text-xs text-[var(--cream-faint)]" style={{ borderTop: '1px solid rgba(184,115,51,0.18)' }}>
       {held.map((h) => (
@@ -396,6 +398,11 @@ function ColumnFoot({ held, waiting }: { held: string[]; waiting: string[] }) {
           <b className="font-semibold text-[var(--cream-dim)]">Waiting:</b> {w}
         </p>
       ))}
+      {stale && (
+        <p>
+          <b className="font-semibold text-[var(--cream-dim)]">Stale:</b> {stale}
+        </p>
+      )}
     </div>
   )
 }
@@ -509,7 +516,7 @@ export default function TodayList(props: TodayView) {
         ) : (
           <Limited items={social} limit={limit} render={(i) => <ItemCard key={i.id} item={i} onDone={() => act.done(i.id)} onWait={(r) => act.wait(i.id, r)} busy={pending} />} />
         )}
-        <ColumnFoot held={props.social.held} waiting={props.social.waiting} />
+        <ColumnFoot held={props.social.held} waiting={props.social.waiting} stale={social.length ? props.social.stale : null} />
       </>
     ),
     comments: (
@@ -520,7 +527,7 @@ export default function TodayList(props: TodayView) {
         ) : (
           <Limited items={comments} limit={limit} render={(i) => <ItemCard key={i.id} item={i} onDone={() => act.done(i.id)} onWait={(r) => act.wait(i.id, r)} busy={pending} />} />
         )}
-        <ColumnFoot held={props.comments.held} waiting={props.comments.waiting} />
+        <ColumnFoot held={props.comments.held} waiting={props.comments.waiting} stale={comments.length ? props.comments.stale : null} />
       </>
     ),
     outreach: (
@@ -542,7 +549,7 @@ export default function TodayList(props: TodayView) {
             <Limited items={awaiting} limit={limit} render={(c) => <OutreachCard key={c.key} c={c} act={act} busy={pending} />} />
           </div>
         )}
-        <ColumnFoot held={props.outreach.held} waiting={props.outreach.waiting} />
+        <ColumnFoot held={props.outreach.held} waiting={props.outreach.waiting} stale={outreach.length ? props.outreach.stale : null} />
       </>
     ),
   }

@@ -98,6 +98,12 @@ export interface Column<I> {
   waiting: string[]
   /** When nothing is due: why, so an empty column reads as finished rather than broken. */
   empty: string | null
+  /**
+   * Pending items in this column that have sat untouched for more than a week and so
+   * never reach it: "4 posts untouched for 18 days". Without this a column of stale
+   * posts reads as finished (added 2026-11-30, when four posts sat unseen below the fold).
+   */
+  stale: string | null
 }
 
 export interface Layout<T extends Row = Row> {
@@ -141,7 +147,23 @@ function waitingLines(entries: TodayResult['blocked']): string[] {
   return [...counts].map(([why, n]) => `${n} ${why}`)
 }
 
-function emptyNote(key: ColumnKey, held: string[], waiting: string[], doneToday: number): string {
+const nounFor = (key: ColumnKey, n: number) => (key === 'social' ? 'post' : key === 'comments' ? 'comment' : 'outreach item') + (n === 1 ? '' : 's')
+
+/** "4 posts untouched for 18 days. They are under Stale below: tap Keep to bring them back." */
+function staleLine(result: TodayResult, key: ColumnKey): string | null {
+  const mine = result.stale.filter((s) => columnOf(s.row) === key)
+  if (!mine.length) return null
+  const days = Math.max(...mine.map((s) => s.idleDays))
+  return `${mine.length} ${nounFor(key, mine.length)} untouched for ${days} days. ${mine.length === 1 ? 'It is' : 'They are'} under Stale below: tap Keep to bring ${mine.length === 1 ? 'it' : 'them'} back.`
+}
+
+function emptyNote(key: ColumnKey, held: string[], waiting: string[], doneToday: number, stale: string | null): string {
+  const base = emptyBase(key, held, waiting, doneToday)
+  if (!stale) return base
+  return /^No .* queued\.$/.test(base) ? stale : `${base} ${stale}`
+}
+
+function emptyBase(key: ColumnKey, held: string[], waiting: string[], doneToday: number): string {
   const noun = key === 'social' ? 'posts' : key === 'comments' ? 'comments' : 'outreach items'
   const one = key === 'social' ? 'post' : key === 'comments' ? 'comment' : 'outreach item'
   if (held.length) {
@@ -167,7 +189,8 @@ export function arrangeColumns<T extends Row>(rows: T[], result: TodayResult, no
     const items = due.filter((r) => columnOf(r) === key)
     const held = heldLines(result, key)
     const waiting = waitingLines(result.blocked.filter((b) => columnOf(b.row) === key))
-    return { key, label, due: items, ...split(items, limit), held, waiting, empty: items.length ? null : emptyNote(key, held, waiting, doneToday(key)) }
+    const stale = staleLine(result, key)
+    return { key, label, due: items, ...split(items, limit), held, waiting, stale, empty: items.length ? null : emptyNote(key, held, waiting, doneToday(key), stale) }
   }
 
   // Outreach: pair each request with the message that waits on it.
@@ -216,7 +239,8 @@ export function arrangeColumns<T extends Row>(rows: T[], result: TodayResult, no
       ...split(outDue, limit),
       held: outHeld,
       waiting: outWaiting,
-      empty: outDue.length ? null : emptyNote('outreach', outHeld, outWaiting, doneToday('outreach')),
+      stale: staleLine(result, 'outreach'),
+      empty: outDue.length ? null : emptyNote('outreach', outHeld, outWaiting, doneToday('outreach'), staleLine(result, 'outreach')),
       awaiting,
     },
     stale: result.stale,

@@ -90,13 +90,14 @@ export default async function TodayPage() {
 
   const used = (type: string) => doneToday.filter((r) => r.type === type).length
   const dateLabel = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long' }).format(now)
-  const column = <I, O>(c: { key: ColumnView<O>['key']; label: string; due: I[]; held: string[]; waiting: string[]; empty: string | null }, map: (i: I) => O): ColumnView<O> => ({
+  const column = <I, O>(c: { key: ColumnView<O>['key']; label: string; due: I[]; held: string[]; waiting: string[]; empty: string | null; stale: string | null }, map: (i: I) => O): ColumnView<O> => ({
     key: c.key,
     label: c.label,
     due: c.due.map(map),
     held: c.held,
     waiting: c.waiting,
     empty: c.empty,
+    stale: c.stale,
   })
   const card = (c: OutreachCard<Row>): OutreachCardView => ({
     key: c.key,
