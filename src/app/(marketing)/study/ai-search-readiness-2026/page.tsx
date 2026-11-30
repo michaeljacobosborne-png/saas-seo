@@ -59,6 +59,51 @@ export default function StudyHubPage() {
 
         <div className="space-y-14 text-[17px] text-[#57534E] leading-relaxed">
           <section>
+            <h2 style={playfair} className={h2}>How was each site audited?</h2>
+            <ul className="list-disc pl-5 space-y-3">
+              <li>
+                <strong>Who was audited.</strong> Population A is 104 agencies found with 13 fixed search queries on 8 November 2026, of
+                which 102 were audited. Population B is software companies taken in order from a named public ranking, ranks 1 to 50 with
+                four removed because they are not software businesses, leaving 46. The rule for both was written before any site was
+                audited, and the only reasons a site could be dropped were fixed in advance. No site was dropped for its result.
+              </li>
+              <li>
+                <strong>Two scores, never blended.</strong> <em>Retrievable</em> is a number out of 100 across four pillars: Access (30
+                points), Parseability (25), Chunkability (25) and Extractability (20). It asks whether a page can be fetched, parsed and
+                lifted as a clean passage. <em>Citable</em> is a band, not a number: strong, adequate, weak, absent, or unable to assess
+                (shown as unverified in the tables), drawn from six signals: named authorship, entity resolution, brand-claim proximity,
+                original evidence, proprietary terms, and freshness and provenance. Citability is heuristic, so it is never folded into
+                the Retrievable number.
+              </li>
+              <li>
+                <strong>A plain-browser control on every site.</strong> Each site was requested as an ordinary browser and then with the
+                published user-agent string of each of six crawlers. If the browser request itself is refused, nothing about that
+                site&apos;s crawler rows can be attributed, so every row is recorded as unknown, never as blocked.
+              </li>
+              <li>
+                <strong>One place, one day.</strong> Every request came from a server in Virginia, in the United States, on 12 November
+                2026, so each site was asked from the same place. A site that answers differently elsewhere is recorded as what Virginia
+                was served.
+              </li>
+              <li>
+                <strong>Failures are data, not gaps.</strong> A site that refused our page request, or whose content only appears after
+                JavaScript runs, is counted and kept: it gets no score (not a zero) and is reported as withheld. Twelve of the 148 are
+                withheld. Two further agencies could not be audited at all and are held as unresolved in the study ledger, not dropped:
+                one sits behind a bot-protection challenge that returns HTTP 307 with no redirect target, and the other answers from
+                outside the United States but closes the connection every time from the Virginia server.
+              </li>
+              <li>
+                <strong>The engine version is mixed, and labelled as such.</strong> 140 rows were scored on engine 2026.16 and 8 on
+                2026.15. The pack gives the counts and does not pretend to be one version.
+              </li>
+              <li>
+                <strong>What it measures.</strong> What each site&apos;s server returned to our request, at that time. It does not measure
+                whether any AI engine retrieved, indexed or cited a site, and it does not predict citation.
+              </li>
+            </ul>
+          </section>
+
+          <section>
             <h2 style={playfair} className={h2}>What can be read without an email?</h2>
             <p className="mb-6">
               The three documents below. The selection rule was written on 8 November 2026, before any site was audited, and is

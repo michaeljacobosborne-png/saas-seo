@@ -169,6 +169,30 @@ describe('the rows cannot be matched back to a site', () => {
   })
 })
 
+describe('the study page states the method, and no retracted claim', () => {
+  const page = readFileSync(join(__dirname, '..', 'app', '(marketing)', 'study', 'ai-search-readiness-2026', 'page.tsx'), 'utf8').replace(/\s+/g, ' ').replace(/&apos;/g, "'")
+
+  it('describes the two-score model, the control, the vantage, and failures kept as data', () => {
+    expect(page).toMatch(/Access \(30 points\), Parseability \(25\), Chunkability \(25\) and Extractability \(20\)/)
+    expect(page).toMatch(/six signals: named authorship, entity resolution, brand-claim proximity, original evidence, proprietary terms, and freshness and provenance/)
+    expect(page).toMatch(/never folded into the Retrievable number/)
+    expect(page).toMatch(/requested as an ordinary browser and then with the published user-agent string of each of six crawlers/)
+    expect(page).toMatch(/server in Virginia, in the United States/)
+    expect(page).toMatch(/held as unresolved in the study ledger, not dropped/)
+    expect(page).toMatch(/140 rows were scored on engine 2026\.16 and 8 on 2026\.15/)
+  })
+
+  it('does not claim to measure AI visibility or predict citation', () => {
+    expect(page).toMatch(/does not measure whether any AI engine retrieved, indexed or cited a site, and it does not predict citation/)
+    expect(page).not.toMatch(/AI visibility/i)
+  })
+
+  it('carries none of the retracted claims, on the page or in the pack', () => {
+    const everything = page + ' ' + Object.values(PACK_FILES).map((f) => f.body).join(' ')
+    for (const banned of [/forrester/i, /\b57%/, /0\.000%/, /AI Overviews up 16/i, /none (of them )?query an engine/i, /unchanged pages/i]) expect(everything).not.toMatch(banned)
+  })
+})
+
 describe('the numbers match what the public was already told', () => {
   const tables = PACK_FILES['study-tables.md'].body
   it('148 audited, 136 scored, none at full chunkability marks, access 96.3% with 77 of 97 at full marks', () => {
