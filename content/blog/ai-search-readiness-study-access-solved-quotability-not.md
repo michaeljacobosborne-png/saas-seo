@@ -4,7 +4,7 @@ slug: "ai-search-readiness-study-access-solved-quotability-not"
 excerpt: "Byline audited 148 homepages, 102 agencies that sell AI search optimisation and 46 software companies. Crawlers were let in almost everywhere. None of the 136 scored sites earned full marks for being easy to quote, and the best came within two points."
 seoTitle: "AI Search Readiness Study: 148 Homepages Audited, Results"
 seoDescription: "Byline's AI search readiness study of 148 homepages: AI crawler access was nearly solved, but none of 136 scored sites reached full marks for chunkability. Limits and method included."
-publishedAt: "2026-11-30T09:00:00.000Z"
+publishedAt: "2026-12-01T09:00:00.000Z"
 author: michael-osborne
 categories: []
 ---
