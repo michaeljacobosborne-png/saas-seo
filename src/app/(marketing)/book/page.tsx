@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Script from 'next/script'
 
 export const metadata: Metadata = {
-  title: 'Book a Call | Byline',
+  title: 'Book a Call',
   description: 'A free 30-minute call: a live AI search readiness audit of one of your pages, with the evidence for every finding.',
 }
 

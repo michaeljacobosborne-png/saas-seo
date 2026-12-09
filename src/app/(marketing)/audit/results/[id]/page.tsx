@@ -54,7 +54,7 @@ interface AuditRecord {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   return {
-    title: 'Your AI search readiness report | Byline',
+    title: 'Your AI search readiness report',
     description: 'How ready your page is to be retrieved and cited by AI search, scored by Byline with the evidence for every finding.',
     robots: { index: false, follow: false },
     // The audit layout's canonical points at /audit; a report is its own page.

@@ -4,7 +4,7 @@ import { ORG_ID, graph, organizationNode } from '@/lib/structured-data'
 import { AO_FAQS } from './ao-content'
 
 export const metadata: Metadata = {
-  title: 'Free AO Analyzer: Answer Optimization Score | Byline',
+  title: 'Free AO Analyzer: Answer Optimization Score',
   description:
     'Check your Answer Optimization score. See how well your content is structured for answer extraction: direct answers, question headings and scannable structure, checked on the page itself.',
   alternates: {

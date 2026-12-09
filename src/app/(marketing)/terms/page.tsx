@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Byline',
+  title: 'Terms of Service',
   description: 'Terms governing your use of the Byline service.',
 }
 
@@ -27,8 +27,9 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-semibold text-gray-900 mb-3">1. The Service</h2>
             <p>
-              Byline is an AI-powered SEO writing service available at app.bylineseo.com. It is
-              operated by <strong>Peacock Creative Services LLC</strong>, 30 N Gould St Ste R,
+              Byline is a software service, available at app.bylineseo.com, that checks whether web
+              pages can be reached, read and cited by AI search, monitors chosen pages, and includes
+              tools for drafting articles. It is operated by <strong>Peacock Creative Services LLC</strong>, 30 N Gould St Ste R,
               Sheridan, WY 82801. By creating an account and using Byline, you agree to these
               Terms of Service. If you do not agree, do not use the service.
             </p>

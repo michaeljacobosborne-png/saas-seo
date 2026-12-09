@@ -109,7 +109,7 @@ export async function generateMetadata({
 
   const domain = data?.domain ?? 'your site'
   return {
-    title: `AI search readiness report: ${domain} | Byline`,
+    title: `AI search readiness report: ${domain}`,
     description: `How ready ${domain} is to be retrieved and cited by AI search, scored by Byline with the evidence for every finding.`,
     // A report about someone else's site is shared by link, not published.
     robots: { index: false, follow: false },

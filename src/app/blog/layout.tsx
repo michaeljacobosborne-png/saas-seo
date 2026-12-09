@@ -3,11 +3,12 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Byline Blog: SEO, content and AEO insights',
+    // The root layout's "%s | Byline" template adds the brand to this default.
+    default: 'Blog: AI search readiness, with the evidence',
     template: '%s | Byline Blog',
   },
   description:
-    'Practical guides on SEO, content operations, and answer-engine optimization from the team building Byline.',
+    'Evidence-led articles on AI search readiness: which AI crawlers are served your pages, what they can retrieve and cite, from the team building Byline.',
 }
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {

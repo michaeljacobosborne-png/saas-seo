@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { AffiliateForm } from './_components/AffiliateForm'
 
 export const metadata: Metadata = {
-  title: 'Affiliate Program | Byline',
+  title: 'Affiliate Program',
   description:
     'Earn 30% recurring commission for every customer you refer to Byline. Perfect for SEO bloggers, content creators, agencies, and marketers.',
 }

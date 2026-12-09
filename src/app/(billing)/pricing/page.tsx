@@ -19,7 +19,7 @@ function JsonLd() {
 }
 
 export const metadata: Metadata = {
-  title: 'Pricing | Byline AI SEO Platform',
+  title: 'Pricing: plans sized by the pages you monitor',
   description:
     'Byline plans are sized by pages monitored: daily crawler access checks, change alerts and scored history. Start free with 10 audits a month.',
   alternates: {

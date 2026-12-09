@@ -4,7 +4,7 @@ import { ORG_ID, graph, jsonLdString, organizationNode } from '@/lib/structured-
 import { AUDIT_FAQS } from './audit-content'
 
 export const metadata: Metadata = {
-  title: 'Free Content Map: See What You Have Published and What You Have Not | Byline',
+  title: 'Free Content Map: See What You Have Published and What You Have Not',
   description:
     'Map your published content from your sitemap and see suggested topics adjacent to your coverage. Take the suggestions into your own keyword research before you commit to any of them. No sign-up required.',
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Content Map | Byline',
+    title: 'Free Content Map',
     description: 'Map your published content and see suggested topics to research. Free, no sign-up required.',
   },
 }

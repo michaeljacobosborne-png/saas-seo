@@ -4,7 +4,7 @@ import { ORG_ID, graph, organizationNode } from '@/lib/structured-data'
 import { GEO_FAQS } from './geo-content'
 
 export const metadata: Metadata = {
-  title: 'Free GEO Analyzer: Can AI Search Read Your Site? | Byline',
+  title: 'Free GEO Analyzer: Can AI Search Read Your Site?',
   description:
     'Check how ready your site is for AI search to reach, parse and quote: crawler access, structure and attribution, scored on the page with evidence for every finding. It does not measure whether any AI system cites you.',
   alternates: {

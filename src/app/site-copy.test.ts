@@ -25,9 +25,10 @@ describe('public pages', () => {
     expect(offenders).toEqual([])
   })
 
-  // /audit is the content-gap tool: a draft is its natural next step, so it is left alone on purpose.
-  it('the analyzer pages do not close by selling generated drafts as the paid product', () => {
-    const offenders = files.filter((f) => /(geo-analyzer|ao-analyzer)/.test(f) && /sign up to generate a draft/i.test(read(f)))
+  // /audit joined on 2026-12-09: its closing line now points at the plans too, like the other two.
+  it('the analyzer and audit pages do not close by selling generated drafts as the paid product', () => {
+    const offenders = files.filter((f) => /(geo-analyzer|ao-analyzer|[\\/]audit[\\/])/.test(f) && /sign up to generate a draft/i.test(read(f)))
+    expect(files.some((f) => /[\\/]\(marketing\)[\\/]audit[\\/]page\.tsx$/.test(f))).toBe(true)
     expect(offenders).toEqual([])
   })
 
@@ -92,5 +93,60 @@ describe('what the homepage structured data says Byline is', () => {
   it('the "six" is documented next to where it is written', () => {
     expect(read(join(ROOT, '..', 'lib', 'structured-data.ts'))).toMatch(/if the crawler set changes, change this number/)
     expect(src).toMatch(/must change if the crawler set does/)
+  })
+})
+
+describe('page titles (2026-12-09)', () => {
+  // The root layout adds " | Byline" to every page title, so a page that adds it
+  // itself is served as "... | Byline | Byline". Open Graph and Twitter titles are
+  // not templated, and the site name already rides along with them.
+  const titles = files.flatMap((f) =>
+    [...read(f).matchAll(/\btitle:\s*(['"`])((?:(?!\1).)*)\1/g)].map((m) => [f, m[2]] as const),
+  )
+
+  it('finds the metadata titles it is meant to check', () => {
+    expect(titles.length).toBeGreaterThan(10)
+  })
+
+  it('no page title carries the brand suffix the template already adds', () => {
+    const bad = titles.filter(([, t]) => !t.startsWith('%s') && /\|\s*Byline(\s+Blog)?\s*$/.test(t))
+    expect(bad).toEqual([])
+  })
+
+  it('the blog index title does not name Byline before the template does', () => {
+    const src = read(join(ROOT, 'blog', 'layout.tsx'))
+    const def = src.match(/default:\s*'([^']+)'/)?.[1] ?? ''
+    expect(def).not.toBe('')
+    expect(def).not.toMatch(/Byline/)
+  })
+
+  it('no page calls Byline an "AI SEO Platform"', () => {
+    expect(files.filter((f) => /AI SEO Platform/i.test(read(f)))).toEqual([])
+  })
+})
+
+describe('/llms.txt', () => {
+  it('opens with the name and a summary that matches the homepage structured data', async () => {
+    const { LLMS_TXT } = await import('@/lib/llms-txt')
+    expect(LLMS_TXT.startsWith('# Byline\n\n> ' + PRODUCT_SUMMARY)).toBe(true)
+    const home = read(join(ROOT, 'page.tsx'))
+    const desc = home.match(/description: `\$\{PRODUCT_SUMMARY\} ([^`]+)`/)?.[1]
+    expect(desc).toBeTruthy()
+    expect(LLMS_TXT).toContain(desc!)
+    expect(LLMS_TXT).toMatch(/does not measure AI visibility and does not predict rankings/)
+  })
+
+  it('links the product pages and the study with absolute URLs, and leaves the old SEO-writing posts out', async () => {
+    const { LLMS_TXT } = await import('@/lib/llms-txt')
+    for (const p of ['/geo-analyzer', '/ao-analyzer', '/audit', '/pricing', '/about', '/study/ai-search-readiness-2026']) {
+      expect(LLMS_TXT).toContain(`(https://app.bylineseo.com${p})`)
+    }
+    expect(LLMS_TXT).not.toMatch(/\]\(\//)
+    expect(LLMS_TXT).not.toMatch(/surfer-seo|best-ai-seo-tools|ai-powered-seo-tools|against-chatgpt-and-perplexity-not-just-google/)
+  })
+
+  it('is served by a route the proxy and robots leave open', () => {
+    expect(read(join(ROOT, 'llms.txt', 'route.ts'))).toMatch(/text\/plain/)
+    expect(read(join(ROOT, 'robots.ts'))).not.toMatch(/llms/)
   })
 })

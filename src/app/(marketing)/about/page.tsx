@@ -40,7 +40,7 @@ const ABOUT = [
 ]
 
 export const metadata: Metadata = {
-  title: 'About Byline and Michael Jacobs | Byline',
+  title: 'About Byline and Michael Jacobs',
   description:
     'Byline is an AI search readiness tool built by Michael Jacobs, author of a practitioner book on Generative Engine Optimization. How it works, why, and where to check his work.',
   alternates: { canonical: `${SITE_URL}/about` },

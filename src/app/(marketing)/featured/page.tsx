@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Listed on | Byline',
+  title: 'Listed on',
   description: 'Byline is listed on dang.ai and Fazier.',
 }
 

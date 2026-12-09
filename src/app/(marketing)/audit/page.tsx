@@ -697,7 +697,8 @@ export default function PublicAuditPage() {
             Start with your sitemap
           </h2>
           <p className="text-lg text-[#A89070] mb-9 leading-relaxed">
-            Run a free audit above, or sign up to generate a draft and score it before you publish.
+            Run a free audit above to see which topics your sitemap already covers and where the gaps are. To have
+            Byline check pages every day and email you when crawler access changes, see the plans.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
@@ -707,10 +708,10 @@ export default function PublicAuditPage() {
               Run Free Audit
             </button>
             <Link
-              href="/signup?plan=free&ref=audit"
+              href="/pricing"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-transparent border border-[#B87333] text-[#D4954A] text-sm font-semibold rounded-xl hover:bg-[#B87333]/10 transition-colors w-full sm:w-auto"
             >
-              Start Free <ArrowRight className="w-4 h-4" />
+              See plans <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
