@@ -13,7 +13,8 @@ class Film(engine.Film):
         if len(self.scale_cache) > 120: self.scale_cache.clear()
         out = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BICUBIC)
         self.scale_cache[k] = (img, out); return out
-WRITTEN = [('O A I Search Bot', 'OAI-SearchBot'), ('G P T Bot', 'GPTBot'), ('Open AI.', 'OpenAI.'), ('robots dot txt', 'robots.txt'),
+WRITTEN = [('Chat G P T', 'ChatGPT'), ('L L M S dot txt', 'llms.txt'), ('Google Extended', 'Google-Extended'), ('no snippet', 'nosnippet'), ('max snippet', 'max-snippet'),
+           ('Jason', 'JSON'), ('Spark Toro', 'SparkToro'), ('Open AI ', 'OpenAI '), ('O A I Search Bot', 'OAI-SearchBot'), ('G P T Bot', 'GPTBot'), ('Open AI.', 'OpenAI.'), ('robots dot txt', 'robots.txt'),
            ('a four oh four', 'a 404'), ('a five hundred.', 'a 500.'), ('a hundred and thirty nine', '139'), ('a hundred and forty eight', '148'),
            ('a hundred and thirty eight', '138')]
 def C(i): return 960 + 1500 * (i - 1)          # camera centre of beat i; keep art between C-800 and C+330
@@ -63,3 +64,8 @@ def finish(fm, argv, same=(), end_at=None):
     for i in range(1, 6): k += [(S[i][0] - .2, y[i - 1] + 10, 1.03), (S[i][0] + .5, y[i], 1.0 if y[i] != y[i - 1] else 1.05)]
     fm.CAM = k + [(t_end - .1, y[5] + 10, 1.02), (t_end + .7, yc - 60, 1.0), (fm.DUR, yc - 55, 1.01)]
     fm.run(argv)
+
+def at(fm, i, f): a, b = fm.S[i - 1]; return a + (b - a) * f    # moment f (0 to 1) of beat i's own voice line
+def label(head, text, w=900, color=INK, size=72, rot=-1):
+    return card(w, 250, lines=[(44, 34, head, MONO(34), ORANGE), (44, 105, text, BLACK(size), color)], rot=rot)
+def title(fm, text, i, size=92, y=-640): fm.add(text_img(text, BLACK(size)), 540, C(i) + y, at(fm, i, 0) + .1, anim='slam', dur=.25)
