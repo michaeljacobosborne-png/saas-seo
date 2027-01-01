@@ -1,7 +1,7 @@
 import os, sys
 sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
 from kit import *
-fm = film(sys.argv, ['gone', 'may', 'dropdowns', 'seventh', 'guide', 'questions', 'over', 'answers', 'free'], 'Source: Google Search Central, documentation updates, 8 May and 15 June 2026.')
+fm = film(sys.argv, ['gone', 'dropdowns', 'seventh', 'guide', 'questions', 'over', 'answers', 'free'], 'Source: Google Search Central, documentation updates, 8 May and 15 June 2026.')
 add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
 hook(fm, 'FAQ dropdowns', 'are gone.', 112)
 def faq(w=900, n=3): return card(w, 110 + n * 120, lines=[(48, 36, 'SEARCH RESULT', MONO(34), MUTE)] + [(48, 100 + i * 120, t, BOLD(54), INK) for i, t in enumerate(('How much is it?   +', 'How long does it take?   +', 'Can I cancel?   +')[:n])], rot=-1)

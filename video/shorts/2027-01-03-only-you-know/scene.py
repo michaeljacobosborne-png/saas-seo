@@ -1,7 +1,7 @@
 import os, sys
 sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
 from kit import *
-fm = film(sys.argv, ["isn't", 'tag', 'everybody', 'only', 'you', 'commodity', 'more', 'free'], 'Source: Google Search Central, guide to generative AI features, updated 2 Dec 2026.')
+fm = film(sys.argv, ["isn't", 'tag', 'everybody', 'only', 'commodity', 'more', 'free'], 'Source: Google Search Central, guide to generative AI features, updated 2 Dec 2026.')
 add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
 hook(fm, "Google's top tip", "isn't a tag.", 104)
 add(pill('<meta>', size=72), 260, C(1) - 200, -.2, anim='fade', dur=.1); add(pill('schema', size=72), 790, C(1) - 160, .1); add(pill('llms.txt', size=72), 330, C(1) - 10, .3); bob(fm, bot, 870, C(1) + 110, .3, 1, .75); add(stamp('NOT THESE', 88, rot=-7), 350, C(1) + 190, T(1, .78), anim='stamp')
