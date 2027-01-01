@@ -1,0 +1,8 @@
+[
+ "Your schema can be right there on the page and still count for nothing. One stray line break can do it.",
+ "To see why, know that it's usually written in Jason. That's a strict format. Get one character wrong, and it won't parse.",
+ "Say your company name has a line break in the middle. It looks fine to you. To a strict parser, it's an error.",
+ "Now the whole block can fail. Not just the name. Your logo, your address, your profiles, all gone with it.",
+ "And nothing on the page looks broken. You'd only know by testing it.",
+ "So run yours through a schema validator today. Check your page free at byline ess ee oh dot com."
+]
