@@ -4,7 +4,7 @@ from kit import *
 fm = film(sys.argv, ['google-extended', "isn't", 'never', 'name', 'two', 'training', 'outside', 'search', 'console', 'ranking', 'switch', 'free'], 'Source: Google crawler docs, Google-Extended token.')
 add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
 hook(fm, 'Google-Extended', "isn't that switch.", 96)
-add(code('ROBOTS.TXT', [('User-agent: Google-Extended', 1), ('Disallow: /', 1)], w=900), 540, C(1) - 200, -.2, anim='fade', dur=.1); add(pill('still in AI answers', fill=ORANGE, size=60), 540, C(1) - 15, T(1, .55)); add(bubble(560, 280), 540, C(1) + 195, T(1, .6), anim='up')
+add(code('ROBOTS.TXT', [('User-agent: Google-Extended', 1), ('Disallow: /', 1)], w=900), 540, C(1) - 215, -.2, anim='fade', dur=.1); add(pill('still in AI answers', fill=ORANGE, size=60), 540, C(1) - 5, T(1, .55)); add(bubble(560, 250), 540, C(1) + 190, T(1, .6), anim='up')
 c = C(2)
 add(text_img('NOT A BOT', BLACK(130)), 540, c - 620, T(2, .25), anim='slam', dur=.25); bob(fm, bot, 540, c - 300, T(2, .05), -1, 1.1); add(stamp('NEVER VISITS', 100, rot=-6), 540, c + 10, T(2, .5), anim='stamp'); add(pill('just a name in robots.txt', fill=ORANGE, size=58), 540, c + 200, T(2, .75))
 c = C(3)

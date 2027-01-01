@@ -4,7 +4,7 @@ from kit import *
 fm = film(sys.argv, ['one', 'tag', 'out', 'snippet', 'allowed', 'nosnippet', 'stops', 'max-snippet', 'limits', 'plugin', 'source', 'free'], 'Source: Google Search Central, robots meta tag specifications.')
 add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
 hook(fm, 'One tag hides', 'your words.', 108)
-add(page(480, 600), 290, C(1) - 30, -.2, anim='fade', dur=.1); add(bubble(470, 270), 800, C(1) - 130, .4, anim='right'); add(pill('<meta>', fill=ORANGE, size=72), 300, C(1) + 30, T(1, .15)); add(stamp('BLANK', 110, rot=-7), 800, C(1) + 130, T(1, .6), anim='stamp')
+add(page(480, 600), 290, C(1) - 30, -.2, anim='fade', dur=.1); add(bubble(470, 270, empty=True), 800, C(1) - 130, .4, anim='right'); add(pill('<meta>', fill=ORANGE, size=72), 300, C(1) + 30, T(1, .15)); add(stamp('BLANK', 110, rot=-7), 800, C(1) + 130, T(1, .6), anim='stamp')
 c = C(2)
 title(fm, 'A SNIPPET', 2, 120)
 add(card(940, 420, lines=[(48, 44, 'yoursite.com', BOLD(44), MUTE), (48, 110, 'Your page title', BLACK(76), INK)], rot=0), 540, c - 300, T(2, .2), anim='up')

@@ -87,3 +87,13 @@ def said(fm, channel, text, credit):
         if MED(30).getlength(rows[-1] + ' ' + w) > 900: rows.append(w)
         else: rows[-1] = (rows[-1] + ' ' + w).strip()
     for i, r in enumerate(rows): fm.add(text_img(r, MED(30), fill=MUTE), 540, 2460 - 300 + h / 2 + 150 + 42 * i, t0 + .9, anim='fade')
+
+def bubble(w=560, h=300, empty=False):
+    """engine's answer bubble, with lines that fit its width; empty leaves the words out."""
+    im = Image.new('RGBA', (w, h + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w, h], 34, fill=INK); d.polygon([(80, h - 2), (150, h - 2), (70, h + 48)], fill=INK)
+    d.text((36, 28), 'AI ANSWER', font=MONO(30), fill=ORANGE)
+    if not empty:
+        for i, f in enumerate((.96, .88, .98, .6)):
+            if 92 + i * 40 + 18 < h - 20: d.rounded_rectangle([36, 92 + i * 40, 36 + int((w - 72) * f), 110 + i * 40], 9, fill=(120, 114, 106))
+    return shadowed(im)

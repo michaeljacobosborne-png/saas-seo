@@ -3,7 +3,7 @@ sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.
 from kit import *
 fm = film(sys.argv, ['our', 'credit', 'right', 'meaning', 'name', 'forty', 'two', 'none', 'free'], 'Byline audit, en.wikipedia.org/wiki/Coffee, Nov 2026, engine 2026.16. Readiness, not visibility.')
 add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
-hook(fm, 'The word our', 'costs you credit.', 100)
+hook(fm, 'The word our', 'could cost you credit.', 84)
 add(text_page(860, 380, [('h', 'Our service'), ('p', 5)])[0], 540, C(1) - 130, -.2, anim='fade', dur=.1); add(pill('our?', fill=ORANGE, size=90), 760, C(1) + 130, T(1, .25))
 said(fm, 'Drupal Association', 'Name the service itself. A lifted passage loses the page title.', 'From SEO to GEO: What Changes, What Doesn\'t. Paraphrased.')
 c = C(2)
