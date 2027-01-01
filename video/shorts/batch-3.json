@@ -39,13 +39,13 @@
   {
    "folder": "2027-01-03-chatgpt-visitors",
    "title": "How to spot visitors from ChatGPT",
-   "description": "ChatGPT adds a small tag to the links people click. Your analytics can read it.\nWhere to look, and what it misses.\nhttps://bylineseo.com/geo-analyzer",
+   "description": "Google Analytics has a built in channel called AI Assistant, for visits from tools like ChatGPT, Gemini and Copilot.\nWhere to look, and what it misses.\nhttps://bylineseo.com/geo-analyzer",
    "tags": [
     "ChatGPT traffic",
     "Google Analytics",
-    "utm_source",
+    "GA4",
+    "AI Assistant channel",
     "referral traffic",
-    "ChatGPT SEO",
     "AI search",
     "GEO",
     "generative engine optimization",

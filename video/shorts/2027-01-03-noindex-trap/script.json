@@ -3,6 +3,6 @@
  "To see why, know where each one lives. Robots dot txt is a sign at the gate. No index is a note inside the page.",
  "Block the page at the gate, and Google never goes in. So it never reads the note.",
  "And then the page can still turn up in search, say if other sites link to it.",
- "OpenAI gives the same advice. Its crawler has to be able to read the page to see that tag.",
+ "Google says it plainly. For no index to work, the page can't be blocked in robots dot txt.",
  "So to keep a page out of search, use no index, and let the crawler in. Check your page free at byline ess ee oh dot com."
 ]

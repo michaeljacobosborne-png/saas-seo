@@ -1,7 +1,7 @@
 import os, sys
 sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
 from kit import *
-fm = film(sys.argv, ['gone', 'dropdowns', 'seventh', 'guide', 'questions', 'over', 'answers', 'free'], 'Source: Google Search Central, documentation updates, 8 May and 15 June 2026.')
+fm = film(sys.argv, ['gone', 'dropdowns', 'seventh', 'guide', 'questions', 'over', 'answers', 'free'], 'Source: Google Search Central, FAQ documentation updates, 2023 to May 2026.')
 add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
 hook(fm, 'FAQ dropdowns', 'are gone.', 112)
 def faq(w=900, n=3): return card(w, 110 + n * 120, lines=[(48, 36, 'SEARCH RESULT', MONO(34), MUTE)] + [(48, 100 + i * 120, t, BOLD(54), INK) for i, t in enumerate(('How much is it?   +', 'How long does it take?   +', 'Can I cancel?   +')[:n])], rot=-1)
@@ -9,7 +9,7 @@ add(faq(), 540, C(1) - 125, -.2, anim='fade', dur=.1); add(stamp('GONE', 170, ro
 c = C(2)
 title(fm, 'WHAT THEY DID', 2, 104); add(faq(), 540, c - 300, T(2, .35), anim='up'); add(card(780, 180, lines=[(44, 50, 'Your answer, right here', BOLD(54), ORANGE)], rot=1, taped=False), 560, c + 80, T(2, .7), anim='drop')
 c = C(3)
-add(card(640, 560, lines=[(60, 50, 'MAY 2026', MONO(50), ORANGE), (60, 130, '7', BLACK(320), INK)], rot=-2), 540, c - 380, T(3, .15), anim='drop'); add(pill('June: the guide came down too', fill=ORANGE, size=54), 540, c + 80, T(3, .65))
+add(card(640, 560, lines=[(60, 50, 'MAY 2026', MONO(50), ORANGE), (60, 130, '7', BLACK(320), INK)], rot=-2), 540, c - 380, T(3, .6), anim='drop'); add(pill('since 2023: mostly government and health', fill=ORANGE, size=44), 540, c + 80, T(3, .15))
 c = C(4)
 add(label('GONE', 'The dropdown', size=100), 540, c - 440, T(4, .03), anim='left'); add(label('STILL WORTH IT', 'The answers', color=ORANGE, size=104, rot=1), 540, c - 120, T(4, .45), anim='right')
 c = C(5)
