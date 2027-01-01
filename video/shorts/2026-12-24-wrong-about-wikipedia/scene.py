@@ -1,0 +1,28 @@
+import os, sys
+sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
+from kit import *
+fm = film(sys.argv, ['trust', 'two', 'zero', 'counted', 'menu', 'hidden', 'three', 'mistakes', 'no', 'checked', 'show', 'free'],
+          'Source: Byline engine 2026.15 and 2026.16, 138 sites compared, Nov 2026.')
+s1, s2, s3, s4, s5, s6 = [s[0] for s in fm.S]; add = fm.add; L = lambda i: fm.S[i - 1][1] - fm.S[i - 1][0]
+hook(fm, 'Our tool was', 'wrong.')
+add(card(900, 380, lines=[(44, 34, 'AUDIT REPORT', MONO(34), MUTE), (44, 90, '2 of 42', BLACK(150), INK), (44, 280, 'sections carry the name', BOLD(54), INK)], rot=1), 540, C(1) - 130, -.2, anim='fade', dur=.1)
+add(stamp('REAL NUMBER: 0', 92, rot=-6), 540, C(1) + 200, s1 + L(1) * .82, anim='stamp')
+c = C(2)
+add(text_img('WHAT IT COUNTED', BLACK(92)), 540, c - 640, s2 + .1, anim='slam', dur=.25)
+add(card(900, 260, lines=[(44, 34, 'MENU LINK', MONO(36), ORANGE), (44, 110, 'Abstract Wikipedia', BOLD(72), INK)], rot=-1), 540, c - 380, s2 + L(2) * .36, anim='left')
+add(card(900, 260, lines=[(44, 34, 'HIDDEN CATEGORY', MONO(36), ORANGE), (44, 110, 'move protected pages', BOLD(72), INK)], rot=1), 540, c - 70, s2 + L(2) * .52, anim='right')
+add(stamp('NOT A CLAIM', 104, rot=-6), 540, c + 200, s2 + L(2) * .8, anim='stamp')
+c = C(3)
+add(text_img('ONE REPORT', BLACK(110)), 540, c - 640, s3 + .1, anim='slam', dur=.25)
+add(card(900, 260, lines=[(44, 34, 'LINE 1', MONO(36), MUTE), (44, 110, 'No organization', BLACK(84), INK)], rot=-1), 540, c - 380, s3 + L(3) * .25, anim='left')
+add(card(900, 260, lines=[(44, 34, 'LINE 2', MONO(36), MUTE), (44, 110, 'Organization found', BLACK(84), ORANGE)], rot=1), 540, c - 70, s3 + L(3) * .68, anim='right')
+add(stamp('BOTH?', 130, rot=-6), 540, c + 210, s3 + L(3) * .85, anim='stamp')
+c = C(4)
+add(text_img('138 SITES RETESTED', BLACK(82)), 540, c - 660, s4 + .1, anim='slam', dur=.25); dots(fm, 138, [(3, ORANGE, s4 + L(4) * .5, .5)], 540, c - 330, s4 + .3, step=50)
+add(big('3', 'marked down by fix 1'), 540, c + 60, s4 + L(4) * .52, anim='left'); add(stamp('ALL MISTAKES', 96, rot=-5), 540, c + 260, s4 + L(4) * .8, anim='stamp')
+c = C(5)
+add(text_img('FIX 2', BLACK(170)), 540, c - 600, s5 + .1, anim='slam', dur=.25); dots(fm, 138, [(138, INK, s5 + .8, 1.6)], 540, c - 220, s5 + .3, step=50)
+add(big('0', 'brand ratings moved'), 540, c + 200, s5 + 1.6, anim='up')
+c = C(6)
+add(qbubble('Show me what you counted.', 860), 540, c - 400, s6 + .2, anim='left'); add(check_card('Ask any tool. Ours included.', 900), 540, c - 120, s6 + 2.0, anim='right')
+finish(fm, sys.argv)

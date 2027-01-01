@@ -1,0 +1,8 @@
+[
+ "Your site can look perfectly fine while one broken file tells every crawler to stay out.",
+ "To see why, open your robots dot txt. It's the first thing a well behaved crawler asks for. What matters is how it fails.",
+ "Say the file is missing. That's a four oh four. Crawlers may read everything, because there are no rules.",
+ "Now say your server throws an error instead. That's a five hundred. The standard says treat the whole site as off limits.",
+ "To you, it's the same broken file. To a crawler, it's the opposite answer. And your visitors would never notice a thing.",
+ "So open that file today and make sure it loads. Check your page free at byline ess ee oh dot com."
+]

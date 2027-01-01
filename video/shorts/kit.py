@@ -1,0 +1,59 @@
+# Shared helpers for batch Shorts: loads seg.json, fixes captions, sets the camera and the closing card.
+from engine import *
+import engine
+class Film(engine.Film):
+    def scaled(self, img, s):       # keep the source image with its copy, so a reused id never returns an old frame
+        k = (id(img), round(s, 3)); hit = self.scale_cache.get(k)
+        if hit and hit[0] is img: return hit[1]
+        if len(self.scale_cache) > 120: self.scale_cache.clear()
+        out = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BICUBIC)
+        self.scale_cache[k] = (img, out); return out
+WRITTEN = [('O A I Search Bot', 'OAI-SearchBot'), ('G P T Bot', 'GPTBot'), ('Open AI.', 'OpenAI.'), ('robots dot txt', 'robots.txt'),
+           ('a four oh four', 'a 404'), ('a five hundred.', 'a 500.'), ('a hundred and thirty nine', '139'), ('a hundred and forty eight', '148'),
+           ('a hundred and thirty eight', '138')]
+def C(i): return 960 + 1200 * (i - 1)          # camera centre of beat i; keep art between C-800 and C+330
+def film(argv, keys, src):
+    seg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(argv[1])), 'seg.json'), encoding='utf-8'))
+    for a, b in WRITTEN: seg['text'] = [t.replace(a, b) for t in seg['text']]
+    return Film(seg, {k.lower() for k in keys}, src)
+def hook(fm, a, b, size=112):
+    w = int(max(BLACK(size).getlength(a), BLACK(size).getlength(b))) + 100
+    fm.add(card(w, 330, lines=[(48, 40, a, BLACK(size), INK), (48, 178, b, BLACK(size), ORANGE)], rot=-2), 540, C(1) - 560, -0.2, anim='slam', dur=.22)
+def code(title, lines, w=940, size=46):
+    im = Image.new('RGBA', (w, 130 + 76 * len(lines)), INK + (255,)); d = ImageDraw.Draw(im)
+    d.text((40, 32), title, font=MONO(30), fill=ORANGE)
+    for i, (s, hot) in enumerate(lines): d.text((40, 104 + 76 * i), s, font=MONO(size), fill=PAPER if hot else (176, 168, 154))
+    return shadowed(im)
+def big(n, text, color=ORANGE, w=900, size=150):
+    nw = int(BLACK(size).getlength(n))
+    return card(w, 220, lines=[(40, 18, n, BLACK(size), color), (40 + nw + 36, 80, text, BOLD(52), INK)], taped=False, rot=-1)
+def page(w=480, h=620): return shadowed(bordered(pad_img(page_mock(w, h)[0], 10)))
+def blank(w=480, h=620):
+    im = Image.new('RGBA', (w, h), PAPER + (255,)); d = ImageDraw.Draw(im); d.rectangle([0, 0, w, 56], fill=(226, 219, 204))
+    for i, c in enumerate([(205, 90, 70), (230, 180, 60), (120, 170, 90)]): d.ellipse([20 + i * 34, 18, 40 + i * 34, 38], fill=c)
+    return shadowed(bordered(pad_img(grain(im, 5), 10)))
+def bob(fm, img, x, y, t0, side=1, s=.9):
+    def fn(t):
+        k = eo((t - t0) / .6); return [(img, x + side * 800 * (1 - k), y + 10 * math.sin(t * 3), s, 1, 4 * math.sin(t * 2))]
+    fm.add(None, 0, 0, t0, anim='custom', fn=fn)
+def dots(fm, total, groups, x, y, t0, cols=14, step=60):
+    """groups: [(count, colour, start time, seconds)]; the rest stay pale."""
+    rows = -(-total // cols)
+    def fn(t):
+        im = Image.new('RGBA', (cols * step, rows * step), (0, 0, 0, 0)); d = ImageDraw.Draw(im); fill = []
+        for n, c, a, dd in groups: k = int(n * eo((t - a) / dd)) if t > a else 0; fill += [c] * k + [None] * (n - k)
+        for i in range(total):
+            q = ((i % cols) * step + 8, (i // cols) * step + 8); c = fill[i] if i < len(fill) else None
+            d.ellipse([q[0], q[1], q[0] + step - 18, q[1] + step - 18], fill=c or (214, 206, 190), outline=INK, width=4)
+        return shadowed(im, off=(4, 7), blur=6, op=.25)
+    fm.add(None, x, y, t0, anim='live', fn=fn)
+def finish(fm, argv, same=(), end_at=None):
+    """Glide from beat to beat, then drop to the free-check card. same: beats that stay on the beat before."""
+    S = fm.S; y = [C(1)]
+    for i in range(2, 7): y.append(y[-1] if i in same else C(i))
+    t_end = end_at or S[5][0] + (S[5][1] - S[5][0]) * .5; yc = y[5] + 560
+    fm.add(card(940, 420, lines=[(48, 40, 'Byline.', SERIF(110), INK), (48, 190, 'Free check', BOLD(58), MUTE), (48, 262, 'bylineseo.com/geo-analyzer', BOLD(56), ORANGE)], rot=-1), 540, yc, t_end + .1, anim='up', dur=.55)
+    k = [(0, y[0], 1.0)]
+    for i in range(1, 6): k += [(S[i][0] - .2, y[i - 1] + 10, 1.03), (S[i][0] + .5, y[i], 1.0 if y[i] != y[i - 1] else 1.05)]
+    fm.CAM = k + [(t_end - .1, y[5] + 10, 1.02), (t_end + .7, yc - 60, 1.0), (fm.DUR, yc - 55, 1.01)]
+    fm.run(argv)

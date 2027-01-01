@@ -1,0 +1,127 @@
+{
+ "name": "Batch 1",
+ "first_number": 5,
+ "shorts": [
+  {
+   "folder": "2027-01-01-two-bots",
+   "title": "Did you block the wrong AI bot?",
+   "description": "GPTBot is for training. OAI-SearchBot is for search. They need separate rules.\nWhy blocking every AI bot at once can cost you links from AI answers.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "GPTBot",
+    "OAI-SearchBot",
+    "robots.txt",
+    "block AI crawlers",
+    "Googlebot",
+    "AI crawlers",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "technical SEO",
+    "ChatGPT search",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-01-empty-page",
+   "title": "AI crawlers may see an empty page",
+   "description": "If your words only appear after JavaScript runs, some crawlers may never see them.\nA ten second check you can do in your browser.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "JavaScript SEO",
+    "server side rendering",
+    "view page source",
+    "client side rendering",
+    "AI crawlers",
+    "React SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "technical SEO",
+    "ChatGPT search",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-01-robots-broken",
+   "title": "One broken file can shut crawlers out",
+   "description": "If robots.txt is missing, crawlers may read everything. If it returns a server error, they must stay out.\nHow to check yours today.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "robots.txt",
+    "robots.txt error",
+    "500 error",
+    "404 error",
+    "crawl errors",
+    "Googlebot",
+    "RFC 9309",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "technical SEO",
+    "ChatGPT search",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-01-no-name",
+   "title": "AI can quote you without naming you",
+   "description": "A paragraph lifted off your page only carries the name that is written in it.\nWhy we, our and us can cost you the credit.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "AI citations",
+    "brand mentions",
+    "get cited by ChatGPT",
+    "answer engine optimization",
+    "AEO",
+    "copywriting for SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "technical SEO",
+    "ChatGPT search",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2026-12-29-freshness",
+   "title": "Your page is up to date. Says who?",
+   "description": "A machine needs a date in the page markup to tell how fresh your page is.\n50 of the 139 sites we could assess had none it could use.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "dateModified",
+    "datePublished",
+    "structured data",
+    "schema markup",
+    "content freshness",
+    "update old content",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "technical SEO",
+    "ChatGPT search",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2026-12-24-wrong-about-wikipedia",
+   "title": "Our SEO tool was wrong about Wikipedia",
+   "description": "Our audit engine counted a brand name in two sections. The real number was zero.\nWhat it counted by mistake, and how we checked the fix on 138 sites.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "SEO audit",
+    "SEO tools",
+    "Wikipedia",
+    "SEO audit tool",
+    "brand mentions",
+    "how accurate are SEO tools",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "technical SEO",
+    "ChatGPT search",
+    "SEO tips"
+   ]
+  }
+ ]
+}

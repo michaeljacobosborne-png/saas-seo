@@ -1,0 +1,8 @@
+[
+ "Your homepage looks great to you. To some AI crawlers, it could be an empty page.",
+ "To see why, look at what your server sends first. Sometimes it's your words. Sometimes it's a blank shell and a script.",
+ "Your browser runs that script, so the words appear. A crawler that doesn't run it is left with the shell.",
+ "We hit this ourselves. On three of a hundred and forty eight sites, the content only showed up after the script ran. We couldn't score them.",
+ "You can test yours in ten seconds. View the page source, and search for your own first sentence.",
+ "If it isn't there, a crawler may not see it either. Check your page free at byline ess ee oh dot com."
+]
