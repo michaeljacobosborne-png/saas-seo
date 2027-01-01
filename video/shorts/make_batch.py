@@ -18,6 +18,7 @@ for n, s in enumerate(batch['shorts'], batch['first_number']):
     shutil.rmtree(d / 'frames', ignore_errors=True)
     try:
         run(sys.executable, eng / 'assemble_vo.py', d / 'takes', d)
+        if s.get('clip_gap'): run(sys.executable, here / 'clip_gap.py', d, s['clip_gap'])
         run(sys.executable, eng / 'render_all.py', d / 'scene.py', d, 4)
         run(sys.executable, eng / 'music.py', d); run(sys.executable, eng / 'mix_encode.py', d)
     except subprocess.CalledProcessError as e: print('FAILED', s['folder'], (e.stderr or '')[-800:]); continue

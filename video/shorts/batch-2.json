@@ -1,0 +1,177 @@
+{
+ "name": "Batch 2",
+ "first_number": 1,
+ "shorts": [
+  {
+   "folder": "2027-01-01-react-reddit",
+   "title": "Is Reddit still worth it for AI search?",
+   "description": "Reddit's share of ChatGPT citations fell 94 percent from July to September. On Perplexity it rose 86 percent.\nSource: Otterly.AI, 1 Oct 2026.\nReacting to: \"From SEO to GEO: What Changes, What Doesn't\", Drupal Association. Their point is paraphrased.\nhttps://www.youtube.com/watch?v=3ioJ0uj1a1E\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "Reddit SEO",
+    "Reddit AI search",
+    "ChatGPT citations",
+    "Perplexity",
+    "AI citations",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ],
+   "clip_gap": 4.5
+  },
+  {
+   "folder": "2027-01-02-llms-txt",
+   "title": "Do you need an llms.txt file?",
+   "description": "Google's own guide says you don't need one for its AI features in search.\nWhat the file is, and what to ask before you pay for one.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "llms.txt",
+    "Google AI Overviews",
+    "AI Mode",
+    "technical SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-01-react-ai-rank",
+   "title": "Can you really rank third in ChatGPT?",
+   "description": "Volunteers ran twelve prompts almost three thousand times. The same list came back less than one time in a hundred.\nSource: SparkToro and Gumshoe, Jan 2026, via Search Engine Land.\nReacting to: \"GEO, AEO, SEO, E-I-E-I-O: The AI Search Reality Check for Lawyers\", Lunch Hour Legal Marketing. Their point is paraphrased.\nhttps://www.youtube.com/watch?v=s-ME8vZaXN0\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "ChatGPT ranking",
+    "AI rank tracking",
+    "SparkToro",
+    "AI visibility",
+    "ChatGPT SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ],
+   "clip_gap": 4.5
+  },
+  {
+   "folder": "2027-01-02-fan-out",
+   "title": "One question, several hidden searches",
+   "description": "Google calls it query fan out. Your page could be found for a question nobody typed.\nThe example in this video is Google's own.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "query fan out",
+    "Google AI Mode",
+    "AI Overviews",
+    "content strategy",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-02-knows-or-searches",
+   "title": "Did ChatGPT search, or just remember?",
+   "description": "Some answers come from training. Some come from a live search. Look for the sources.\nAnd the crawler you need to let in to be eligible.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "ChatGPT search",
+    "OAI-SearchBot",
+    "how ChatGPT works",
+    "AI citations",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-01-react-say-the-name",
+   "title": "The word \"our\" could cost you credit",
+   "description": "Lift one paragraph off your page. Does it still say who you are?\nWe ran Wikipedia's Coffee article through our engine to find out.\nReacting to: \"From SEO to GEO: What Changes, What Doesn't\", Drupal Association. Their point is paraphrased.\nhttps://www.youtube.com/watch?v=3ioJ0uj1a1E\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "content writing",
+    "AI citations",
+    "brand mentions",
+    "copywriting",
+    "Wikipedia",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ],
+   "clip_gap": 4.5
+  },
+  {
+   "folder": "2027-01-02-nosnippet",
+   "title": "The tag that hides you from AI answers",
+   "description": "The nosnippet tag also applies to AI Overviews and AI Mode. An old plugin could have left it on your page.\nHow to check in a few seconds.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "nosnippet",
+    "max-snippet",
+    "robots meta tag",
+    "AI Overviews",
+    "AI Mode",
+    "technical SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-02-google-extended",
+   "title": "Google-Extended doesn't do what you think",
+   "description": "Blocking it won't take you out of AI Overviews or AI Mode. It covers training and AI products outside search.\nWhich switch does what.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "Google-Extended",
+    "robots.txt",
+    "block AI crawlers",
+    "Google Search Console",
+    "AI Overviews",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-02-broken-schema",
+   "title": "One line break can break your schema",
+   "description": "Schema is usually written in JSON, and JSON is strict. One stray character and a parser can drop the whole block.\nRun yours through a validator.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "schema markup",
+    "JSON-LD",
+    "structured data",
+    "schema validator",
+    "technical SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-02-schema-name-tag",
+   "title": "Do you need special schema for AI?",
+   "description": "Google's guide says no. Schema is a name tag, and it's still worth having.\nWhat we found on 148 sites.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "schema markup",
+    "structured data",
+    "organization schema",
+    "AI Overviews",
+    "rich results",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  }
+ ]
+}
