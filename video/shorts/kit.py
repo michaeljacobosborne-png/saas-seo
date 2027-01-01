@@ -13,7 +13,8 @@ class Film(engine.Film):
         if len(self.scale_cache) > 120: self.scale_cache.clear()
         out = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BICUBIC)
         self.scale_cache[k] = (img, out); return out
-WRITTEN = [('Chat G P T', 'ChatGPT'), ('L L M S dot txt', 'llms.txt'), ('Google Extended', 'Google-Extended'), ('no snippet', 'nosnippet'), ('max snippet', 'max-snippet'),
+WRITTEN = [('Chat G P T dot com', 'chatgpt.com'), ('Chat G P T User', 'ChatGPT-User'), ('Claude Search Bot', 'Claude-SearchBot'), ('Claude Bot', 'ClaudeBot'), ('Claude User', 'Claude-User'),
+           ('no index', 'noindex'), ('No index', 'noindex'), ('last mod', 'lastmod'), ('F A Q', 'FAQ'), ('Chat G P T', 'ChatGPT'), ('L L M S dot txt', 'llms.txt'), ('Google Extended', 'Google-Extended'), ('no snippet', 'nosnippet'), ('max snippet', 'max-snippet'),
            ('Jason', 'JSON'), ('Spark Toro', 'SparkToro'), ('Open AI ', 'OpenAI '), ('O A I Search Bot', 'OAI-SearchBot'), ('G P T Bot', 'GPTBot'), ('Open AI.', 'OpenAI.'), ('robots dot txt', 'robots.txt'),
            ('a four oh four', 'a 404'), ('a five hundred.', 'a 500.'), ('a hundred and thirty nine', '139'), ('a hundred and forty eight', '148'),
            ('a hundred and thirty eight', '138')]
@@ -97,3 +98,10 @@ def bubble(w=560, h=300, empty=False):
         for i, f in enumerate((.96, .88, .98, .6)):
             if 92 + i * 40 + 18 < h - 20: d.rounded_rectangle([36, 92 + i * 40, 36 + int((w - 72) * f), 110 + i * 40], 9, fill=(120, 114, 106))
     return shadowed(im)
+
+_cap = Film.caption_img
+def _fit(self, words):
+    im = _cap(self, words)
+    if im.width > 960: im = im.resize((960, int(im.height * 960 / im.width)), Image.LANCZOS)     # long captions shrink to keep a margin
+    return im
+Film.caption_img = _fit

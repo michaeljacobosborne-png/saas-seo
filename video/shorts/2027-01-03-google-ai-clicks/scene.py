@@ -1,0 +1,21 @@
+import os, sys
+sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
+from kit import *
+fm = film(sys.argv, ['clicks', 'free', 'overviews', 'mode', 'shown', 'clicked', 'page', 'impressions', 'missing'], 'Source: Google Search Console Help, Generative AI performance report (Search).')
+add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
+hook(fm, 'Your AI clicks.', 'Free from Google.', 100)
+add(card(820, 420, lines=[(50, 40, 'SEARCH CONSOLE', MONO(36), MUTE), (50, 110, 'Generative AI', BLACK(92), INK), (50, 240, 'performance report', BOLD(60), ORANGE)], rot=1), 540, C(1) - 110, -.2, anim='fade', dur=.1); add(stamp('FREE', 130, rot=-7), 720, C(1) + 180, T(1, .62), anim='stamp')
+c = C(2)
+add(label('COUNTED', 'AI Overviews', size=96), 540, c - 560, T(2, .3), anim='left'); add(label('COUNTED', 'AI Mode', size=96, rot=1), 540, c - 270, T(2, .48), anim='right'); add(bubble(560, 250), 400, c + 60, T(2, .6), anim='up'); add(pill('your link', fill=ORANGE, size=60), 800, c + 90, T(2, .85))
+c = C(3)
+title(fm, 'BOTH HALVES', 3, 110); add(label('IMPRESSIONS', 'Times shown', size=100), 540, c - 380, T(3, .35), anim='left'); add(label('CLICKS', 'Times clicked', color=ORANGE, size=100, rot=1), 540, c - 70, T(3, .7), anim='right')
+c = C(4)
+title(fm, 'SPLIT BY PAGE', 4, 104)
+for i, (t, w) in enumerate((('/pricing', 620), ('/guide', 420), ('/blog/post', 260))):
+    b = Image.new('RGBA', (w, 90), (ORANGE if i == 0 else INK) + (255,)); y = c - 430 + i * 220; add(text_img(t, BOLD(54)), 250, y - 75, T(4, .2 + i * .12), anim='fade'); add(shadowed(b), 120 + w / 2, y, T(4, .25 + i * .12), anim='left')
+add(pill('example', size=44), 860, c + 170, T(4, .3))
+c = C(5)
+add(text_img('NOT THERE?', BLACK(120)), 540, c - 600, T(5, .02), anim='slam', dur=.25); bob(fm, bot, 540, c - 300, T(5, .1), -1, 1.0); add(pill('usually: not enough AI impressions yet', fill=ORANGE, size=46), 540, c + 60, T(5, .5))
+c = C(6)
+add(check_card('Open Search Console', 800), 540, c - 320, T(6, .05), anim='left'); add(check_card('Find Generative AI', 800), 540, c - 130, T(6, .25), anim='right')
+finish(fm, sys.argv)

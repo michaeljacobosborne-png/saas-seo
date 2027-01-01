@@ -1,0 +1,8 @@
+[
+ "Claude has three bots, not one. Block the wrong one, and you could be harder to find in its search.",
+ "To see why, give each one a job. Claude Bot collects pages that could help train the model.",
+ "Claude Search Bot is there for search results. Block it, and your pages don't get indexed for that search.",
+ "Claude User shows up when a person asks something. Block that one, and Claude can't fetch your page for them.",
+ "Anthropic says its bots honor robots dot txt. So you can say no to training, and yes to the other two.",
+ "So check which names are in your file. Check your page free at byline ess ee oh dot com."
+]

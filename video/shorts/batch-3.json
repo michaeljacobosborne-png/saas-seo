@@ -1,0 +1,176 @@
+{
+ "name": "Batch 3",
+ "first_number": 1,
+ "shorts": [
+  {
+   "folder": "2027-01-03-google-ai-clicks",
+   "title": "Google now shows your AI clicks",
+   "description": "Search Console has a free report for AI Overviews and AI Mode, with clicks and impressions.\nWhere to look, and why yours might be missing.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "Google Search Console",
+    "AI Overviews",
+    "AI Mode",
+    "SEO reporting",
+    "AI traffic",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-claude-three-bots",
+   "title": "Claude has three bots, not one",
+   "description": "ClaudeBot is for training. Claude-SearchBot is for search. Claude-User visits when a person asks.\nAll of them follow robots.txt, so you can choose.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "robots.txt",
+    "block AI crawlers",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-chatgpt-visitors",
+   "title": "How to spot visitors from ChatGPT",
+   "description": "ChatGPT adds a small tag to the links people click. Your analytics can read it.\nWhere to look, and what it misses.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "ChatGPT traffic",
+    "Google Analytics",
+    "utm_source",
+    "referral traffic",
+    "ChatGPT SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-faq-dropdowns-gone",
+   "title": "Google killed the FAQ dropdowns",
+   "description": "FAQ rich results stopped appearing in Google Search on 7 May 2026.\nWhat that changes, and what's still worth keeping on your page.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "FAQ schema",
+    "FAQ rich results",
+    "structured data",
+    "schema markup",
+    "Google update",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-robots-txt-is-a-sign",
+   "title": "robots.txt won't stop every AI visitor",
+   "description": "Some AI tools fetch a page because a person asked for it. OpenAI and Perplexity say robots.txt may not stop those visits.\nWhat to do with a page that must stay private.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "robots.txt",
+    "ChatGPT-User",
+    "Perplexity-User",
+    "block AI bots",
+    "technical SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-only-you-know",
+   "title": "Google's biggest AI search tip isn't a tag",
+   "description": "Google's guide says unique, useful content will likely matter more in the long run than anything else it suggests.\nWhat it means by commodity content.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "content strategy",
+    "original content",
+    "AI Overviews",
+    "AI Mode",
+    "content marketing",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-bing-citations",
+   "title": "Bing will show you its AI citations",
+   "description": "AI Performance in Bing Webmaster Tools counts how often your pages are cited, and shows some of the key phrases used.\nWhat it shows, and what it doesn't.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "Bing Webmaster Tools",
+    "Copilot",
+    "AI citations",
+    "grounding queries",
+    "Bing SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-noindex-trap",
+   "title": "Blocked and noindex can cancel out",
+   "description": "Block a page in robots.txt and Google never reads the noindex tag inside it.\nWhy the page can still show up, and which one to use.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "noindex",
+    "robots.txt",
+    "technical SEO",
+    "Google indexing",
+    "remove page from Google",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-canonical-is-a-hint",
+   "title": "Google can overrule your canonical tag",
+   "description": "A canonical tag is a hint, not a rule. Google can pick a different page as the real one.\nHow to see which one it chose.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "canonical tag",
+    "duplicate content",
+    "Google Search Console",
+    "technical SEO",
+    "URL inspection",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  },
+  {
+   "folder": "2027-01-03-sitemap-dates",
+   "title": "Your sitemap dates might be lying",
+   "description": "Google uses the lastmod date only if it's consistently accurate. Stamping today's date on every page isn't.\nHow to check yours in a minute.\nhttps://bylineseo.com/geo-analyzer",
+   "tags": [
+    "XML sitemap",
+    "lastmod",
+    "technical SEO",
+    "Google crawling",
+    "sitemap SEO",
+    "AI search",
+    "GEO",
+    "generative engine optimization",
+    "AI SEO",
+    "SEO tips"
+   ]
+  }
+ ]
+}

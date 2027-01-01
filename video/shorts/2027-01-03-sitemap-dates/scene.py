@@ -1,0 +1,20 @@
+import os, sys
+sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
+from kit import *
+fm = film(sys.argv, ['every', 'today', 'lastmod', 'accurate', 'nothing', 'copyright', 'significant', 'dates', 'free'], 'Source: Google Search Central, Build and submit a sitemap, updated 7 Dec 2026.')
+add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
+hook(fm, 'Every page', 'changed today?', 116)
+add(code('SITEMAP.XML', [('/home      2027-01-03', 0), ('/pricing   2027-01-03', 0), ('/about     2027-01-03', 0), ('/blog      2027-01-03', 0)], size=44), 540, C(1) - 110, -.2, anim='fade', dur=.1); add(stamp('REALLY?', 120, rot=-7), 700, C(1) + 200, T(1, .6), anim='stamp')
+c = C(2)
+add(code('ONE PAGE', [('<loc>/pricing</loc>', 0), ('<lastmod>2026-11-12</lastmod>', 1)], w=980, size=44), 540, c - 450, T(2, .15), anim='drop'); add(pill('when it last changed', fill=ORANGE, size=64), 540, c - 190, T(2, .7)); add(page(380, 340), 540, c + 90, T(2, .3), anim='up')
+c = C(3)
+title(fm, 'USED ONLY IF', 3, 110); add(check_card('Accurate', 700), 540, c - 380, T(3, .45), anim='left'); add(check_card('Every time', 700), 540, c - 180, T(3, .65), anim='right')
+c = C(4)
+for i in range(6):
+    x, y = 210 + (i % 3) * 330, c - 480 + (i // 3) * 400; add(page(250, 320), x, y, T(4, .02 + i * .04), anim='drop'); add(pill('today', fill=ORANGE, size=48), x, y + 60, T(4, .2 + i * .05))
+add(stamp('NOTHING CHANGED', 92, rot=-5), 540, c + 200, T(4, .65), anim='stamp')
+c = C(5)
+add(label("DOESN'T COUNT", 'New copyright year', size=80), 540, c - 440, T(5, .05), anim='left'); add(label('COUNTS', 'A significant update', color=ORANGE, size=76, rot=1), 540, c - 120, T(5, .6), anim='right')
+c = C(6)
+add(check_card('Open your sitemap', 800), 540, c - 320, T(6, .03), anim='left'); add(check_card('Do the dates all match?', 860), 540, c - 130, T(6, .2), anim='right')
+finish(fm, sys.argv)

@@ -1,0 +1,8 @@
+[
+ "Your sitemap could be telling Google that every page changed today. If that isn't true, Google may ignore it.",
+ "To see why, look inside one. Each page can carry a date called last mod. It says when that page last changed.",
+ "Google says it uses that date only if it's consistently accurate.",
+ "Some sites stamp today's date on everything, every time they rebuild. Nothing changed, but every page says it did.",
+ "A new copyright year doesn't count either. Google wants the last significant update.",
+ "So open your sitemap and look at the dates. If they all match, find out why. Check your page free at byline ess ee oh dot com."
+]

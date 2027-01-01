@@ -1,0 +1,20 @@
+import os, sys
+sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
+from kit import *
+fm = film(sys.argv, ["doesn't", 'crawler', 'fetcher', 'person', 'chatgpt-user', 'ignores', 'sign', 'lock', 'login', 'free'], 'Sources: OpenAI crawler docs. Perplexity crawler docs.')
+add = fm.add; bot = robot(); T = lambda i, f: at(fm, i, f)
+hook(fm, 'robots.txt?', 'Some walk past.', 108)
+add(code('ROBOTS.TXT', [('User-agent: *', 1), ('Disallow: /', 1)], w=700), 400, C(1) - 190, -.2, anim='fade', dur=.1)
+def walk(t): k = eio((t - T(1, .45)) / 1.4); return [(bot, 200 + 640 * k, C(1) + 130 + 8 * np.sin(t * 9), .75, 1, 3 * np.sin(t * 9))]
+add(None, 0, 0, .2, anim='custom', fn=walk)
+c = C(2)
+title(fm, 'TWO KINDS OF VISIT', 2, 84); add(label('CRAWLER', 'Comes on its own', size=84), 540, c - 380, T(2, .35), anim='left'); add(label('FETCHER', 'A person just asked', color=ORANGE, size=76, rot=1), 540, c - 70, T(2, .65), anim='right')
+c = C(3)
+add(label('OPENAI', 'ChatGPT-User', size=100), 540, c - 560, T(3, .1), anim='left'); bob(fm, bot, 540, c - 240, T(3, .2), 1, .9); add(stamp('MAY NOT APPLY', 104, rot=-6), 540, c + 100, T(3, .7), anim='stamp')
+c = C(4)
+add(label('PERPLEXITY', 'Perplexity-User', size=92), 540, c - 560, T(4, .05), anim='right'); add(qbubble('Can you read this page for me?', 800), 540, c - 250, T(4, .6), anim='left'); add(stamp('GENERALLY IGNORES', 84, rot=-6), 540, c + 80, T(4, .38), anim='stamp')
+c = C(5)
+add(label('ROBOTS.TXT', 'A sign', size=120), 540, c - 610, T(5, .1), anim='left'); add(door(0.0), 470, c - 85, T(5, .3), anim='up'); add(padlock(), 470, c - 65, T(5, .75), anim='stamp'); add(pill('login', fill=ORANGE, size=76), 850, c - 130, T(5, .88))
+c = C(6)
+add(check_card('Private: use a login', 820), 540, c - 320, T(6, .02), anim='left'); add(check_card('Public: easy to read', 820), 540, c - 130, T(6, .15), anim='right')
+finish(fm, sys.argv)
