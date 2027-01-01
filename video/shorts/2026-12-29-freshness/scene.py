@@ -7,7 +7,7 @@ RECENT, OLDER, NONE = 72, 17, 50        # freshness band, 139 sites assessed, 12
 TOTAL = RECENT + OLDER + NONE
 assert TOTAL == 139
 fm = Film(seg, {'machine', 'date', 'updated', 'seventy', 'two', 'seventeen', 'fifty', 'nothing', 'free'},
-          'Source: Byline study, 139 sites assessed, audited 12 Nov 2026. Readiness, not visibility.')
+          'Byline study, 139 sites, 12 Nov 2026, engines 2026.16 and 2026.15. Readiness, not visibility.')
 s1, s2, s3, s4, s5, s6 = fm.S; add = fm.add
 
 # beat 1: the hook is on screen at frame 0; a robot reads the page and finds nothing

@@ -2,7 +2,7 @@ import os, sys
 sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
 from kit import *
 fm = film(sys.argv, ['blocked', 'job', 'train', 'answer', 'training', 'search', 'two', 'none', 'three', 'googlebot', 'free'],
-          'Source: Byline study, 139 readable robots.txt files, 12 Nov 2026. OpenAI crawler docs.')
+          'Byline study, 139 sites, 12 Nov 2026, engines 2026.16 and 2026.15. OpenAI docs.')
 s1, s2, s3, s4, s5, s6 = [s[0] for s in fm.S]; add = fm.add; bot = robot()
 hook(fm, 'Blocked the', 'wrong bot?')
 add(page(440, 560), 300, C(1) - 20, -.2, anim='fade', dur=.1); bob(fm, bot, 790, C(1) - 40, .2)
@@ -18,8 +18,8 @@ add(pill('training', fill=PAPER, size=46), 830, c - 400, s3 + 3.2); add(pill('se
 add(stamp('TWO RULES', 110, rot=-6), 540, c + 130, s3 + 8.0, anim='stamp')
 c = C(4)
 add(text_img('139 SITES CHECKED', BLACK(84)), 540, c - 660, s4 + .1, anim='slam', dur=.25)
-dots(fm, 139, [(3, ORANGE, s4 + 5.0, .6)], 540, c - 330, s4 + .3, step=50)
-add(big('0', 'blocked a search bot', INK), 540, c + 50, s4 + 2.6, anim='left'); add(big('3', 'blocked a training bot'), 540, c + 225, s4 + 5.0, anim='right')
+dots(fm, 139, [(3, ORANGE, s4 + 5.0, .6)], 540, c - 345, s4 + .3, step=50)
+add(big('0', 'blocked a search bot', INK), 540, c + 20, s4 + 2.6, anim='left'); add(big('3', 'blocked a training bot'), 540, c + 245, s4 + 5.0, anim='right')
 c = C(5)
 add(card(820, 200, lines=[(40, 34, 'Googlebot', BLACK(120), INK)], rot=-1), 540, c - 640, s5 + .1, anim='drop'); bob(fm, bot, 540, c - 330, s5 + .6, 1, .95)
 add(check_card('Google Search', 530), 285, c + 10, s5 + 1.6, anim='left'); add(check_card('Google AI', 430), 815, c + 10, s5 + 2.3, anim='right')

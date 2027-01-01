@@ -2,7 +2,7 @@ import os, sys
 sys.path.insert(0, os.environ.get('VOX_ENGINE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'vox-engine')))
 from kit import *
 fm = film(sys.argv, ['great', 'empty', 'first', 'words', 'blank', 'shell', 'script', 'three', "couldn't", 'ten', 'seconds', 'source', 'free'],
-          'Source: Byline study, 148 sites audited 12 Nov 2026. Readiness, not visibility.')
+          'Byline study, 148 sites, 12 Nov 2026, engines 2026.16 and 2026.15. Readiness, not visibility.')
 s1, s2, s3, s4, s5, s6 = [s[0] for s in fm.S]; add = fm.add; bot = robot(); pg, bl = page(), blank()
 hook(fm, 'Great page.', 'Or empty?')
 add(pg, 285, C(1) - 30, -.2, anim='fade', dur=.1); add(bl, 800, C(1) - 30, .5, anim='right'); add(pill('you', size=50), 285, C(1) + 310, .9); add(pill('a crawler', fill=ORANGE, size=50), 800, C(1) + 310, s1 + 2.2)

@@ -5,14 +5,14 @@ fm = film(sys.argv, ['fine', 'stay', 'out', 'robots.txt', 'fails', 'missing', 'e
           'Source: RFC 9309, the robots.txt standard, sections 2.3.1.3 and 2.3.1.4.')
 s1, s2, s3, s4, s5, s6 = [s[0] for s in fm.S]; add = fm.add; bot = robot()
 hook(fm, 'Site looks', 'fine. It isn\'t.', 104)
-add(page(480, 600), 310, C(1) - 10, -.2, anim='fade', dur=.1); bob(fm, bot, 800, C(1), .3); add(stamp('KEEP OUT', 112, rot=-8), 420, C(1) + 30, s1 + 2.6, anim='stamp')
+add(page(480, 600), 310, C(1) - 10, -.2, anim='fade', dur=.1); bob(fm, bot, 800, C(1), .3); add(stamp('KEEP OUT', 92, rot=-8), 320, C(1) + 30, s1 + 2.6, anim='stamp')
 c = C(2)
 url = 'yoursite.com/robots.txt'
 def typed(t):
     im = Image.new('RGBA', (960, 150), PAPER + (255,)); d = ImageDraw.Draw(im); d.rounded_rectangle([20, 20, 940, 130], 55, fill=(236, 230, 216), outline=INK, width=6)
     n = int(len(url) * cl((t - s2 - .5) / 1.8)); d.text((60, 44), url[:n], font=BOLD(56), fill=INK); return shadowed(im)
-add(None, 540, c - 600, s2 + .1, anim='live', fn=typed); bob(fm, bot, 540, c - 260, s2 + 2.4, -1, 1.0)
-add(qbubble('May I come in?', 560), 640, c + 60, s2 + 3.6); add(pill('asks this first', fill=ORANGE, size=50), 540, c + 230, s2 + 4.6)
+add(None, 540, c - 600, s2 + .1, anim='live', fn=typed); bob(fm, bot, 640, c + 60, s2 + 2.4, -1, .9)
+add(qbubble('May I come in?', 560), 460, c - 330, s2 + 3.6); add(pill('asks this first', fill=ORANGE, size=46), 220, c + 60, s2 + 4.6)
 c = C(3); dop, dcl = door(1.0), door(0.0)
 add(card(560, 290, lines=[(50, 20, '404', BLACK(200), INK)], rot=-2), 540, c - 620, s3 + .1, anim='drop'); add(pill('file is missing', size=48), 540, c - 420, s3 + 1.2)
 add(dop, 460, c - 50, s3 + 2.2, anim='up'); add(stamp('COME IN', 100, rot=-6), 720, c + 180, s3 + 4.2, anim='stamp')

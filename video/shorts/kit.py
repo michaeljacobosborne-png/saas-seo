@@ -1,7 +1,12 @@
 # Shared helpers for batch Shorts: loads seg.json, fixes captions, sets the camera and the closing card.
 from engine import *
 import engine
+engine.WORLD_H = 11000                          # room between beats, so no beat shows at the edge of another
+_bg = engine.make_bg
+engine.make_bg = lambda: _bg(((120, 'r'), (2100, 'l'), (3500, 'r'), (5100, 'l'), (6500, 'r'), (8100, 'l'), (9300, 'r')))
 class Film(engine.Film):
+    def cam(self, t):               # zoom in a touch so the sideways sway never passes the paper's edge
+        y, z = super().cam(t); return y, z * 1.014
     def scaled(self, img, s):       # keep the source image with its copy, so a reused id never returns an old frame
         k = (id(img), round(s, 3)); hit = self.scale_cache.get(k)
         if hit and hit[0] is img: return hit[1]
@@ -11,11 +16,12 @@ class Film(engine.Film):
 WRITTEN = [('O A I Search Bot', 'OAI-SearchBot'), ('G P T Bot', 'GPTBot'), ('Open AI.', 'OpenAI.'), ('robots dot txt', 'robots.txt'),
            ('a four oh four', 'a 404'), ('a five hundred.', 'a 500.'), ('a hundred and thirty nine', '139'), ('a hundred and forty eight', '148'),
            ('a hundred and thirty eight', '138')]
-def C(i): return 960 + 1200 * (i - 1)          # camera centre of beat i; keep art between C-800 and C+330
+def C(i): return 960 + 1500 * (i - 1)          # camera centre of beat i; keep art between C-800 and C+330
 def film(argv, keys, src):
     seg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(argv[1])), 'seg.json'), encoding='utf-8'))
     for a, b in WRITTEN: seg['text'] = [t.replace(a, b) for t in seg['text']]
-    return Film(seg, {k.lower() for k in keys}, src)
+    fm = Film(seg, {k.lower() for k in keys}, src); assert fm.SRC.width <= 1000, 'source line is too wide'
+    return fm
 def hook(fm, a, b, size=112):
     w = int(max(BLACK(size).getlength(a), BLACK(size).getlength(b))) + 100
     fm.add(card(w, 330, lines=[(48, 40, a, BLACK(size), INK), (48, 178, b, BLACK(size), ORANGE)], rot=-2), 540, C(1) - 560, -0.2, anim='slam', dur=.22)
@@ -51,7 +57,7 @@ def finish(fm, argv, same=(), end_at=None):
     """Glide from beat to beat, then drop to the free-check card. same: beats that stay on the beat before."""
     S = fm.S; y = [C(1)]
     for i in range(2, 7): y.append(y[-1] if i in same else C(i))
-    t_end = end_at or S[5][0] + (S[5][1] - S[5][0]) * .5; yc = y[5] + 560
+    t_end = end_at or S[5][0] + (S[5][1] - S[5][0]) * .5; yc = y[5] + 1200
     fm.add(card(940, 420, lines=[(48, 40, 'Byline.', SERIF(110), INK), (48, 190, 'Free check', BOLD(58), MUTE), (48, 262, 'bylineseo.com/geo-analyzer', BOLD(56), ORANGE)], rot=-1), 540, yc, t_end + .1, anim='up', dur=.55)
     k = [(0, y[0], 1.0)]
     for i in range(1, 6): k += [(S[i][0] - .2, y[i - 1] + 10, 1.03), (S[i][0] + .5, y[i], 1.0 if y[i] != y[i - 1] else 1.05)]
