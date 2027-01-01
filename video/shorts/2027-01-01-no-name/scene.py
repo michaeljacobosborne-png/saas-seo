@@ -15,8 +15,8 @@ para = text_page(840, 330, [('p', 6)])[0]; add(shadowed(bordered(pad_img(para, 8
 def gone(txt, x, y, tin, tout, dx):
     im = pill(txt, size=54)
     add(None, 0, 0, tin, anim='custom', fn=lambda t: [(im, x + dx * 1000 * eio((t - tout) / .6), y, back((t - tin) / .4), 1, 25 * dx * eio((t - tout) / .6))])
-gone('Logo', 230, c - 560, s2 + .2, s2 + 2.4, -1); gone('Menu', 500, c - 560, s2 + .3, s2 + 3.1, 1); gone('Page title', 810, c - 560, s2 + .4, s2 + 3.9, 1)
-add(stamp('WHO IS THIS?', 104, rot=-6), 540, c + 130, s2 + 5.3, anim='stamp')
+gone('Logo', 230, c - 560, s2 + .2, s2 + 3.5, -1); gone('Menu', 500, c - 560, s2 + .3, s2 + 4.6, 1); gone('Page title', 810, c - 560, s2 + .4, s2 + 5.6, 1)
+add(stamp('WHO IS THIS?', 104, rot=-6), 540, c + 130, s2 + 7.9, anim='stamp')
 c = C(3)
 add(text_img('148 SITES CHECKED', BLACK(84)), 540, c - 660, s3 + .1, anim='slam', dur=.25); dots(fm, 148, [(78, INK, s3 + 1.8, 1.4), (14, ORANGE, s4 + .2, .8)], 540, c - 270, s3 + .3, step=54)
 a, b = big('78', 'name themselves often', INK, 940), big('14+', 'name in no section', ORANGE, 940)
